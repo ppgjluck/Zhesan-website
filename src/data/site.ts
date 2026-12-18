@@ -1,3 +1,5 @@
+import { u } from '../lib/url';
+
 // 全站共用資訊。標 TODO 的都是佔位內容，素材到齊後改這裡即可。
 export const site = {
   name: 'OO設計', // TODO 正式中文名稱
@@ -23,10 +25,10 @@ export const site = {
 };
 
 export const nav = [
-  { href: '/', label: 'Home' },
-  { href: '/work/', label: 'Work' },
-  { href: '/about/', label: 'About' },
-  { href: '/service/', label: 'Service' },
-  ...(site.showPress ? [{ href: '/press/', label: 'Press' }] : []),
-  { href: '/contact/', label: 'Contact' },
+  { href: u('/'), label: 'Home' },
+  { href: u('/work/'), label: 'Work' },
+  { href: u('/about/'), label: 'About' },
+  { href: u('/service/'), label: 'Service' },
+  ...(site.showPress ? [{ href: u('/press/'), label: 'Press' }] : []),
+  { href: u('/contact/'), label: 'Contact' },
 ];

@@ -1,13 +1,14 @@
 ---
+import { u } from '../lib/url';
 import { site, nav } from '../data/site';
 interface Props { transparent?: boolean }
 const { transparent = false } = Astro.props;
 const path = Astro.url.pathname;
-const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.replace(/\/$/, '')));
+const isActive = (href: string) => (href === u('/') ? path.replace(/\/$/, '') === u('') : path.startsWith(href.replace(/\/$/, '')));
 ---
 <header class:list={['site-header', { 'is-transparent': transparent }]} data-header>
   <div class="container bar">
-    <a class="logo" href="/" aria-label={`${site.name} 首頁`}>
+    <a class="logo" href={u('/')} aria-label={`${site.name} 首頁`}>
       <span class="logo-mark" aria-hidden="true">OO</span>
       <span class="logo-text">{site.nameEn}</span>
     </a>

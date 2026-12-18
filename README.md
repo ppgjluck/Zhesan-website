@@ -96,3 +96,10 @@ public/                   favicon、預設分享圖 og-default.jpg
 
 1. 新增 `src/pages/press.astro`（可參考 `about.astro` 的版面）。
 2. 把 `src/data/site.ts` 的 `showPress` 改成 `true`，導覽列就會出現 Press。
+
+## GitHub Pages 預覽
+
+推到 `main` 時，`.github/workflows/deploy-pages.yml` 會自動部署到
+https://ppgjluck.github.io/Zhesan-website/ （設定 `DEPLOY_TARGET=github-pages`，網址多一層 `/Zhesan-website` 子路徑）。
+站內連結請一律用 `src/lib/url.ts` 的 `u('/路徑/')`，兩種部署都能正確運作。
+正式上線改用 Cloudflare Pages 後，可在 repo Settings → Pages 停用。

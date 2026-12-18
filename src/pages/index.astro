@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import HeroCarousel from '../components/HeroCarousel.astro';
@@ -27,7 +28,7 @@ const featured = (works.some((w) => w.data.featured) ? works.filter((w) => w.dat
     <div class="grid grid-3">
       {featured.map((w) => <WorkCard work={w} />)}
     </div>
-    <p class="more"><a class="link-arrow" href="/work/">查看全部作品 <span aria-hidden="true">→</span></a></p>
+    <p class="more"><a class="link-arrow" href={u('/work/')}>查看全部作品 <span aria-hidden="true">→</span></a></p>
   </section>
 
   <section class="section container intro">
@@ -39,7 +40,7 @@ const featured = (works.some((w) => w.data.featured) ? works.filter((w) => w.dat
       <h2>從理解生活開始的設計</h2>
       <p>{site.description}</p>
       <p>我們相信好的空間不靠堆砌，而是把屋主的日常放在第一位：動線順手、收納到位、光線舒服，住久了依然喜歡。</p>
-      <p><a class="link-arrow" href="/about/">認識我們 <span aria-hidden="true">→</span></a></p>
+      <p><a class="link-arrow" href={u('/about/')}>認識我們 <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 

@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 
@@ -64,7 +65,7 @@ const time = radio('方便聯絡的時段', ['上午', '下午', '晚上']);
 
       <label class="consent">
         <input type="checkbox" name="個資同意" value="同意" required />
-        <span>我同意 {site.name}依《個人資料保護法》蒐集、處理及利用上述資料，僅用於本次諮詢聯繫。（<a href="/privacy/" target="_blank">隱私權政策</a>）</span>
+        <span>我同意 {site.name}依《個人資料保護法》蒐集、處理及利用上述資料，僅用於本次諮詢聯繫。（<a href={u('/privacy/')} target="_blank">隱私權政策</a>）</span>
       </label>
 
       <button class="btn submit" type="submit">送出諮詢</button>

@@ -1,3 +1,4 @@
+import { u } from './url';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Work = CollectionEntry<'works'>;
@@ -8,5 +9,5 @@ export async function getWorks(): Promise<Work[]> {
   return works.sort((a, b) => b.data.completed.getTime() - a.data.completed.getTime());
 }
 
-export const workUrl = (w: Work) => `/work/${w.id}/`;
+export const workUrl = (w: Work) => u(`/work/${w.id}/`);
 export const workYear = (w: Work) => w.data.completed.getFullYear();
