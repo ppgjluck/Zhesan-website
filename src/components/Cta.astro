@@ -1,0 +1,15 @@
+---
+interface Props { title?: string; text?: string }
+const { title = '準備好開始了嗎？', text = '告訴我們你的空間與想像，第一次諮詢免費。' } = Astro.props;
+---
+<section class="cta">
+  <div class="container narrow">
+    <h2>{title}</h2>
+    <p class="lead">{text}</p>
+    <a class="btn" href="/contact/">預約諮詢</a>
+  </div>
+</section>
+<style>
+  .cta { text-align: center; padding-block: clamp(72px, 10vw, 120px); background: var(--surface); border-top: 1px solid var(--line); }
+  .cta .lead { margin-bottom: 2em; }
+</style>

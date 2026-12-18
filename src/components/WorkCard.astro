@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import { workUrl, type Work } from '../lib/works';
+interface Props { work: Work; eager?: boolean }
+const { work, eager = false } = Astro.props;
+const { title, location, size, cover, coverAlt, category } = work.data;
+---
+<a class="card" href={workUrl(work)} data-category={category}>
+  <div class="thumb">
+    <Image src={cover} alt={coverAlt ?? title} widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" loading={eager ? 'eager' : 'lazy'} />
+  </div>
+  <h3>{title}</h3>
+  <p>{location}｜{size} 坪</p>
+</a>
+<style>
+  .card { display: block; }
+  .thumb { aspect-ratio: 3 / 2; overflow: hidden; background: var(--line); margin-bottom: 16px; }
+  .thumb :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+  .card:hover .thumb :global(img) { transform: scale(1.04); }
+  h3 { font-size: 1rem; margin-bottom: .2em; }
+  p { font-size: .875rem; color: var(--muted); margin: 0; }
+  @media (prefers-reduced-motion: reduce) { .thumb :global(img) { transition: none; } }
+</style>

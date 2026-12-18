@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import { site } from '../data/site';
+import imgResidential from '../assets/service-residential.jpg';
+import imgRenovation from '../assets/service-renovation.jpg';
+import imgCommercial from '../assets/service-commercial.jpg';
+import imgStyling from '../assets/service-styling.jpg';
+
+// TODO 服務說明、收費、保固年限皆為佔位內容
+const services = [
+  { img: imgResidential, title: '住宅室內設計', en: 'Residential', text: '新成屋、中古屋的全室規劃，從平面配置、收納到燈光與材質，打造貼合家人作息的居家。' },
+  { img: imgRenovation, title: '老屋翻新', en: 'Renovation', text: '水電管線、防水、結構補強等基礎工程一次到位，再重新整理格局與採光，讓老房子住得安心又舒服。' },
+  { img: imgCommercial, title: '商業空間設計', en: 'Commercial', text: '咖啡店、工作室、小型辦公室與零售空間，兼顧品牌形象、營運動線與預算。' },
+  { img: imgStyling, title: '軟裝陳設', en: 'Styling', text: '家具、燈具、窗簾、織品與藝術品挑選搭配，適合已完工或只想局部改變氛圍的空間。' },
+];
+const steps = [
+  ['初步諮詢', '電話或線上了解需求、坪數、屋況與預算，約 30 分鐘，免費。'],
+  ['現場丈量', '到現場丈量並評估屋況，丈量費 NT$X,XXX，簽約後可折抵設計費。'],
+  ['平面規劃與報價', '提出平面配置圖與初步報價，確認方向。'],
+  ['簽訂設計合約', '確認設計範圍、費用與時程。'],
+  ['細部設計', '3D 模擬圖、施工圖、材質與色彩確認。'],
+  ['施工與監造', '工程進行中定期回報進度，設計師到場監工把關。'],
+  ['完工驗收與交屋', '逐項驗收、清潔後交屋。'],
+  ['保固與售後', '提供 X 年保固，交屋後有問題隨時聯繫。'],
+];
+const faqs = [
+  ['預算有限可以只做部分空間嗎？', '可以。我們也承接局部改造，例如廚房、浴室或單一房間，諮詢時告訴我們預算，我們會建議優先處理的項目。'],
+  ['從設計到完工大約需要多久？', '一般住宅設計期約 1～2 個月，施工期約 2～4 個月；老屋翻新視屋況可能更長。'],
+  ['可以只委託設計、自己找工班施工嗎？', '可以，我們提供純設計服務，並可加購監工服務協助把關施工品質。'],
+  ['服務範圍包含哪些地區？', `目前主要服務${site.areas}，其他地區歡迎來信詢問。`],
+];
+---
+<Base title="服務項目 Service" description="住宅室內設計、老屋翻新、商業空間設計與軟裝陳設。合作流程與收費說明。">
+  <header class="container page-head">
+    <h1>服務項目<span>SERVICE</span></h1>
+    <p class="lead">我們做什麼、怎麼合作、大概花多少，都寫在這裡。</p>
+  </header>
+
+  <section class="container services">
+    {services.map((s) => (
+      <article class="service">
+        <div class="service-img"><Image src={s.img} alt="" widths={[480, 800, 1200]} sizes="(max-width: 820px) 100vw, 50vw" /></div>
+        <div>
+          <span class="eyebrow">{s.en.toUpperCase()}</span>
+          <h2>{s.title}</h2>
+          <p>{s.text}</p>
+          <a class="link-arrow" href="/work/">看相關作品 <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="section container" id="process">
+    <span class="eyebrow">PROCESS</span>
+    <h2>合作流程</h2>
+    <ol class="steps">
+      {steps.map(([t, d], i) => (
+        <li><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section container narrow" id="fees">
+    <span class="eyebrow">FEES</span>
+    <h2>收費說明</h2>
+    <dl class="fees">
+      <div><dt>設計費</dt><dd>每坪 NT$X,XXX 起，依案件複雜度調整。</dd></div>
+      <div><dt>工程費</dt><dd>依實際設計內容與材料報價，常見住宅案每坪約 NT$X 萬～X 萬。</dd></div>
+      <div><dt>丈量費</dt><dd>NT$X,XXX，簽約後可折抵設計費。</dd></div>
+    </dl>
+  </section>
+
+  <section class="section container narrow" id="faq">
+    <span class="eyebrow">FAQ</span>
+    <h2>常見問題</h2>
+    <div class="faq">
+      {faqs.map(([q, a]) => (<details><summary>{q}</summary><p>{a}</p></details>))}
+    </div>
+  </section>
+
+  <Cta />
+</Base>
+
+<style>
+  .services { display: grid; gap: clamp(48px, 8vw, 96px); padding-bottom: clamp(64px, 10vw, 128px); }
+  .service { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 80px); align-items: center; }
+  .service:nth-child(even) .service-img { order: 2; }
+  .service-img { aspect-ratio: 4 / 3; overflow: hidden; }
+  .service-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .service p { color: var(--muted); }
+  .steps { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 0 32px; }
+  .steps li { border-top: 1px solid var(--line); padding: 24px 0 8px; }
+  .steps .num { display: block; font-size: .8125rem; color: var(--accent); letter-spacing: .2em; margin-bottom: 8px; }
+  .steps h3 { margin-bottom: .3em; }
+  .steps p { color: var(--muted); font-size: .9375rem; }
+  .fees { margin: 24px 0 0; }
+  .fees div { display: grid; grid-template-columns: 6em 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .fees dt { color: var(--muted); }
+  .fees dd { margin: 0; }
+  .faq { margin-top: 24px; border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; padding: 20px 32px 20px 0; list-style: none; position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; position: absolute; right: 4px; top: 50%; translate: 0 -50%; font-size: 1.25rem; color: var(--muted); transition: rotate .2s; }
+  .faq details[open] summary::after { rotate: 45deg; }
+  .faq details p { color: var(--muted); padding-bottom: 12px; }
+  @media (max-width: 820px) {
+    .service { grid-template-columns: 1fr; }
+    .service:nth-child(even) .service-img { order: 0; }
+  }
+</style>

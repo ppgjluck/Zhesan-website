@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import Cta from '../../components/Cta.astro';
+import { getWorks } from '../../lib/works';
+
+const works = await getWorks();
+const categories = ['住宅', '老屋翻新', '商業空間'] as const;
+// 作品 10 件以上才顯示篩選
+const showFilter = works.length >= 10;
+---
+<Base title="作品 Work" description="OO設計的住宅室內設計、老屋翻新與商業空間作品。每一個案子，都從理解屋主的生活開始。">
+  <header class="container page-head">
+    <h1>作品<span>WORK</span></h1>
+    <p class="lead">每一個案子，都從理解屋主的生活開始。</p>
+  </header>
+
+  <section class="container" style="padding-bottom: clamp(64px, 10vw, 128px)">
+    {showFilter && (
+      <div class="filters" role="group" aria-label="依類型篩選">
+        <button type="button" aria-pressed="true" data-filter="all">全部</button>
+        {categories.map((c) => <button type="button" aria-pressed="false" data-filter={c}>{c}</button>)}
+      </div>
+    )}
+    <div class="grid grid-3" data-works>
+      {works.map((w, i) => <WorkCard work={w} eager={i < 3} />)}
+    </div>
+  </section>
+
+  <Cta title="喜歡我們的作品？" />
+</Base>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 40px; }
+  .filters button { background: none; border: 0; border-bottom: 1px solid transparent; padding: 6px 0; font: inherit; font-size: .9375rem; color: var(--muted); cursor: pointer; }
+  .filters button[aria-pressed='true'] { color: var(--ink); border-color: var(--ink); }
+</style>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-works] > [data-category]')];
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter;
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    cards.forEach((c) => { c.hidden = f !== 'all' && c.dataset.category !== f; });
+  }));
+</script>

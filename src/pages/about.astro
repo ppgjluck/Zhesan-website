@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import { site } from '../data/site';
+import studio from '../assets/studio.jpg';
+import team1 from '../assets/team-1.jpg';
+import team2 from '../assets/team-2.jpg';
+import team3 from '../assets/team-3.jpg';
+
+// TODO 以下皆為佔位內容
+const principles = [
+  { title: '先理解生活，再談風格', text: '從家人的作息、收納習慣到未來五年的變化，我們先把生活聊清楚，風格自然會跟著長出來。' },
+  { title: '材質誠實，經得起時間', text: '選擇耐用、好保養的天然材質，讓空間隨著使用越來越有味道，而不是越來越舊。' },
+  { title: '透明溝通，預算可控', text: '每個階段都清楚說明費用與時程，施工期間定期回報，不讓屋主在過程中感到不安。' },
+];
+const lead = { photo: team1, name: '王○○', role: '主持設計師', bio: ['○○大學室內設計系畢業', '曾任○○設計資深設計師', '室內設計 15 年經驗，2020 年創立 OO設計'] };
+const members = [
+  { photo: team2, name: '李○○', role: '設計師' },
+  { photo: team3, name: '張○○', role: '工務經理' },
+];
+const stats = [
+  { value: `${site.founded}`, label: '成立年份' },
+  { value: site.projects, label: '完成案件' },
+  { value: site.areas, label: '服務區域' },
+];
+---
+<Base title="關於我們 About" description={`認識${site.name}：品牌故事、設計理念與團隊。`}>
+  <header class="container page-head">
+    <h1>關於我們<span>ABOUT</span></h1>
+  </header>
+
+  <div class="container hero-img">
+    <Image src={studio} alt="OO設計工作室" widths={[800, 1400, 2000, 2400]} sizes="(max-width: 1280px) 100vw, 1280px" loading="eager" />
+  </div>
+
+  <section class="section container narrow">
+    <span class="eyebrow">OUR STORY</span>
+    <h2>品牌故事</h2>
+    <!-- TODO 品牌故事 150～250 字 -->
+    <p>OO設計成立於 {site.founded} 年，起點是一間小小的工作桌，和一個簡單的想法：家不該只是好看，而要真正好住。</p>
+    <p>我們從老公寓翻新做起，在一次次與屋主討論動線、收納與採光的過程中，慢慢建立起自己的做法——不追逐流行，而是回到每個家庭的日常，替他們找到最舒服的生活尺度。今天，我們的作品遍及住宅與小型商業空間，但每個案子仍由主持設計師親自參與，從丈量到交屋全程把關。</p>
+  </section>
+
+  <section class="section container">
+    <span class="eyebrow">PHILOSOPHY</span>
+    <h2>設計理念</h2>
+    <div class="grid principles">
+      {principles.map((p, i) => (
+        <div><span class="num">0{i + 1}</span><h3>{p.title}</h3><p>{p.text}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section container">
+    <span class="eyebrow">TEAM</span>
+    <h2>團隊</h2>
+    <div class="lead-member">
+      <Image src={lead.photo} alt={lead.name} widths={[400, 800]} sizes="(max-width: 700px) 100vw, 400px" />
+      <div>
+        <p class="role">{lead.role}</p>
+        <h3>{lead.name}</h3>
+        <ul>{lead.bio.map((b) => <li>{b}</li>)}</ul>
+      </div>
+    </div>
+    <div class="members">
+      {members.map((m) => (
+        <figure>
+          <Image src={m.photo} alt={m.name} widths={[300, 600]} sizes="(max-width: 700px) 50vw, 280px" />
+          <figcaption><strong>{m.name}</strong>{m.role}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="section container">
+    <dl class="stats">
+      {stats.map((s) => (<div><dd>{s.value}</dd><dt>{s.label}</dt></div>))}
+    </dl>
+  </section>
+
+  <Cta title="想聊聊你的空間嗎？" />
+</Base>
+
+<style>
+  .hero-img { aspect-ratio: 2 / 1; overflow: hidden; }
+  .hero-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .principles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin-top: 32px; }
+  .principles .num { display: block; font-size: .8125rem; color: var(--accent); letter-spacing: .2em; margin-bottom: 12px; }
+  .principles p { color: var(--muted); }
+  .lead-member { display: grid; grid-template-columns: minmax(0, 400px) 1fr; gap: clamp(24px, 5vw, 64px); align-items: end; margin: 32px 0 48px; }
+  .lead-member .role { color: var(--muted); font-size: .875rem; letter-spacing: .15em; margin-bottom: .3em; }
+  .lead-member ul { padding-left: 1.2em; color: var(--muted); }
+  .members { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 220px), 1fr)); gap: 24px; }
+  .members figure { margin: 0; }
+  .members figcaption { margin-top: 10px; font-size: .875rem; color: var(--muted); }
+  .members strong { display: block; color: var(--ink); font-weight: 500; font-size: 1rem; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-block: 1px solid var(--line); }
+  .stats div { padding: 40px 16px; text-align: center; }
+  .stats div + div { border-left: 1px solid var(--line); }
+  .stats dd { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2.25rem); letter-spacing: .06em; }
+  .stats dt { font-size: .875rem; color: var(--muted); letter-spacing: .1em; }
+  @media (max-width: 700px) {
+    .lead-member { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr; }
+    .stats div + div { border-left: 0; border-top: 1px solid var(--line); }
+  }
+</style>

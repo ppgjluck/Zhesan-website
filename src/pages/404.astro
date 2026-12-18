@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="找不到頁面" noindex>
+  <section class="container narrow page-head notfound">
+    <p class="code">404</p>
+    <h1>找不到這個頁面</h1>
+    <p class="lead">頁面可能已移除或網址有誤。</p>
+    <p><a class="btn" href="/">回首頁</a>　<a class="btn btn--ghost" href="/work/">看作品</a></p>
+  </section>
+</Base>
+<style>
+  .notfound { min-height: 70svh; text-align: center; }
+  .code { font-size: clamp(3rem, 10vw, 6rem); letter-spacing: .2em; color: var(--line); margin: 0; line-height: 1; }
+  .btn { margin: 4px; }
+</style>

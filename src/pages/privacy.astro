@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+// TODO 正式上線前請確認內容符合公司實際做法
+---
+<Base title="隱私權政策" description={`${site.name}隱私權政策`}>
+  <article class="container narrow page-head prose">
+    <h1>隱私權政策</h1>
+    <p>{site.name}（以下稱「本公司」）重視您的隱私，依《個人資料保護法》說明本網站蒐集、處理及利用個人資料的方式。</p>
+    <h2>一、蒐集目的與項目</h2>
+    <p>當您透過諮詢表單與我們聯繫時，我們會蒐集您主動提供的姓名、聯絡電話、Email、案件地點、坪數、屋況、預算與需求說明等資料，目的僅為回覆您的諮詢及提供室內設計相關服務。</p>
+    <h2>二、利用期間、地區、對象及方式</h2>
+    <p>資料僅於提供服務所需期間內，由本公司於中華民國境內使用，不會提供、出售或交換給第三方，但依法令規定或經您同意者除外。表單資料透過第三方表單服務傳送至本公司信箱，該服務僅作傳遞用途。</p>
+    <h2>三、您的權利</h2>
+    <p>您可隨時向本公司請求查詢、閱覽、製給複製本、補充或更正、停止蒐集處理利用或刪除您的個人資料。請透過 <a href={`mailto:${site.email}`}>{site.email}</a> 或 {site.phone} 與我們聯繫。</p>
+    <h2>四、Cookie 與網站分析</h2>
+    <p>本網站可能使用 Cookie 或分析工具了解網站使用情形，以改善瀏覽體驗。您可透過瀏覽器設定拒絕 Cookie，但部分功能可能因此受影響。</p>
+    <h2>五、政策修訂</h2>
+    <p>本政策如有修訂，將公告於本頁面。</p>
+    <p class="updated">最後更新：2026 年 12 月</p>
+  </article>
+</Base>
+<style>
+  .prose { padding-bottom: clamp(64px, 10vw, 128px); }
+  .prose h2 { font-size: 1.125rem; margin-top: 2em; }
+  .prose p { color: var(--muted); }
+  .prose a { text-decoration: underline; }
+  .updated { margin-top: 3em; font-size: .875rem; }
+</style>
